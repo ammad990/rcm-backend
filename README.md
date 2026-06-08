@@ -1,4 +1,4 @@
-# **AR Proactive Workflows**
+# **RCM**
 
 ## Development setup
 
@@ -67,12 +67,11 @@ make sure you have `db` ready before you run this commands
 php artisan serve
 ```
 
-Follow the instructions from [infra](github.com/ar-proactive/workflows-infra) to make sure you have all dependencies up and runing.
 When all services are started you should be able login to the system via url: 
 
-* [Workflows Application](http://local.arpdev.org) - Main entry point
-* [Telescope Dashboard](http://api.local.arpdev.org/telescope) for performance analyses
-* [MailHog](http://mgmt.local.arpdev.org/) for checking outgoing emails
+* [Workflows Application](http://local.rcmdev.org) - Main entry point
+* [Telescope Dashboard](http://api.local.rcmdev.org/telescope) for performance analyses
+* [MailHog](http://mgmt.local.rcmdev.org/) for checking outgoing emails
 
 ## Set up new company
 
@@ -174,7 +173,7 @@ If the report renamed because previous report of same type and company have the 
 
     
  
-## Dashboard/Ar Aging update date
+## Dashboard
    On the company dashboard show last date of creation imported report which have in the table `company_report` column `watch_date` = 1 and in `imports` table column `event` has text 
 'update balances'
    
