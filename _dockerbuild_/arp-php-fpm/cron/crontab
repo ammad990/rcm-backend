@@ -1,0 +1,2 @@
+* * * * * /bin/su - www-data -s /bin/bash -c 'cd /var/www/backend && php artisan schedule:run >> /dev/null 2>&1'
+0 */2 * * * /bin/su - www-data -s /bin/bash -c 'cd /var/www/backend && php artisan queue:retry all >> /dev/null 2>&1'

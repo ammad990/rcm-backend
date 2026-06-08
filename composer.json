@@ -1,0 +1,94 @@
+{
+    "name": "laravel/laravel",
+    "type": "project",
+    "description": "The Laravel Framework.",
+    "keywords": [
+        "framework",
+        "laravel"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": "^7.3|^8.0",
+        "beyondcode/laravel-websockets": "^1.14",
+        "doctrine/dbal": "^2.11",
+        "fideloper/proxy": "^4.2",
+        "firebase/php-jwt": "^6.11",
+        "fruitcake/laravel-cors": "^2.0",
+        "google/protobuf": "^4.28",
+        "greenlion/php-sql-parser": "^4.3",
+        "grpc/grpc": "^1.57",
+        "guzzlehttp/guzzle": "^7.0.1",
+        "ianw/quickchart": "^1.1",
+        "knuckleswtf/scribe": "^3.11",
+        "laravel/framework": "^8.54",
+        "laravel/passport": "^10.0",
+        "laravel/slack-notification-channel": "^2.3",
+        "laravel/telescope": "^5.0",
+        "laravel/tinker": "^2.5",
+        "laravel/ui": "^3.0",
+        "lcobucci/jwt": "^3.4|^4.0",
+        "league/flysystem-aws-s3-v3": "^1.0",
+        "maatwebsite/excel": "^3.1",
+        "mailgun/mailgun-php": "^3.0",
+        "microsoft/kiota-abstractions": "^1.0",
+        "microsoft/kiota-authentication-phpleague": "^1.0",
+        "microsoft/kiota-http-guzzle": "^1.1",
+        "microsoft/kiota-serialization-json": "^1.0",
+        "microsoft/kiota-serialization-text": "^1.0",
+        "nesbot/carbon": "^2.32",
+        "php-http/message": "^1.8",
+        "predis/predis": "^3.0.0-alpha1",
+        "pusher/pusher-php-server": "^7.2",
+        "staudenmeir/laravel-cte": "^1.5"
+    },
+    "require-dev": {
+        "barryvdh/laravel-debugbar": "^3.5",
+        "facade/ignition": "^2.5",
+        "fakerphp/faker": "^1.9.1",
+        "mockery/mockery": "^1.4.2",
+        "nunomaduro/collision": "^5.0",
+        "phpunit/phpunit": "^9.3.3"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        },
+        "classmap": [
+            "database/seeds",
+            "database/factories",
+            "GRPCClient/Generated/"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi"
+        ]
+    }
+}

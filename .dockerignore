@@ -1,0 +1,17 @@
+.git
+.github
+.editorconfig
+.env.example
+.gitattributes
+.gitignore
+.idea
+node_modules
+public/hot
+public/storage
+public/docs
+storage/*.key
+storage/debugbar
+vendor
+resources/docs
+reports
+backups

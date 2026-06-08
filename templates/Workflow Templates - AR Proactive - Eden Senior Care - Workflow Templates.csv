@@ -1,0 +1,1674 @@
+Workflow Templates,,,,,,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (number of days from when this Workflow triggers) ,Attached to... ,Workflow Trigger ,Creator ,
+Admissions (version 1),1,Signed Admission Agreement/Contract uploaded into PCC,,BOM for the Resident's facility,3,Resident,"IF 
+Resident appears in the ""Action Summary"" report AND 
+action code ""AA"" or ""RA"" or ""TI""
+
+THEN trigger this Workflow
+
+Developer note: 
+- the Action Summary report is imported once per day, with records created the previous day
+- no exception handling needed",Pamela Rice,
+,2,Completed Admission Checklist signed off on and in PCC,,BOM for the Resident's facility,3,,,,
+,3,POA paperwork  for anyone not their own person ,,BOM for the Resident's facility,3,,,,
+,4,"Copies of insurance card, medicare, and drivers license or State ID obtained",,BOM for the Resident's facility,3,,,,
+,5,Authorization request uploaded into PCC,,BOM for the Resident's facility,3,,,,
+,6,Hospital Face Sheet labeled and uploaded into PCC,,BOM for the Resident's facility,3,,,,
+,7,All prior admit eligibility checks uploaded into PCC,,BOM for the Resident's facility,3,,,,
+,8,Hospital History and Physical labeled and uploaded into PCC,,BOM for the Resident's facility,3,,,,
+,9,Welcome Letter completed by BOM,,BOM for the Resident's facility,3,,,,
+,10,Patient Financial Form completed within 72 hrs ,,BOM for the Resident's facility,3,,,,
+,11,Resident added to Managed Care or Pending tracker if applicable,,BOM for the Resident's facility,3,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (number of days from when this Workflow triggers) ,Attached to... ,Workflow Trigger ,Creator ,
+Admissions (version 2),1,Signed Admission Agreement/Contract uploaded into PCC.  Completed Admission Checklist signed off on and in PCC,,BOM for the Resident's facility,3,Resident,"IF 
+Resident appears in the ""Action Summary"" report AND 
+action code ""AA"" or ""RA"" or ""TI""
+
+THEN trigger this Workflow
+
+Developer note: 
+- the Action Summary report is imported once per day, with records created the previous day
+- no exception handling needed",Pamela Rice,
+,2,POA paperwork  for anyone not their own person ,,BOM for the Resident's facility,3,,,,
+,3,"Copies of insurance card, medicare, and drivers license or State ID obtained",,BOM for the Resident's facility,3,,,,
+,4,Authorization request uploaded into PCC,,BOM for the Resident's facility,3,,,,
+,5,Hospital Face Sheet labeled and uploaded into PCC,,BOM for the Resident's facility,3,,,,
+,6,All prior admit eligibility checks uploaded into PCC,,BOM for the Resident's facility,3,,,,
+,7,Hospital History and Physical labeled and uploaded into PCC,,BOM for the Resident's facility,3,,,,
+,8,Welcome Letter completed by BOM,,BOM for the Resident's facility,3,,,,
+,9,Patient Financial Form completed within 72 hrs ,,BOM for the Resident's facility,3,,,,
+,10,Resident added to Managed Care or Pending tracker if applicable,,BOM for the Resident's facility,3,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+"Assisted Living Aging (Private)
+
+(This Workflow is no longer used.  It has been replaced by the Private Pay Aging Workflow.  This Workflow can be deleted around 8/15/20 when we know all is working correctly.)",1,"Prioritize In-House Private Pay balances, and then work Discharged Private Pay balances.","Open the Workflows page and filter by ""Private Pay Aging"" workflow.  Then identify the In-House resident, and work them first. Afterwards, work the Discharged residents.",BOM for the Resident's facility,2,Balance,"IF Resident is in AR Aging AND
+
+Payer Type = ""Private"" AND
+
+Payer Desc NOT = ""Patient Liability (310)"" AND 
+
+( 
+""30"" > $0.00 or 
+""60"" > $0.00 or 
+""90"" > $0.00 or
+""120"" > $0.00 or
+""150"" > $0.00 or
+""180"" > $0.00 or
+""210"" > $0.00 or
+""240"" > $0.00 or
+""270"" > $0.00 or
+""300"" > $0.00 or
+""330"" > $0.00 or
+""Bucket #13"" <> $0.00 
+)
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice,
+,2,Reach out to Resident or Responsible Party,,BOM for the Resident's facility,2,,,,
+,3,"Find out when and how they plan to pay (i.e. by check, CC)",,BOM for the Resident's facility,2,,,,
+,4,"Notify Facility Administrator and ask Admin to speak with Resident/RP, if no confirmed date for future payment exists.",,BOM for the Resident's facility,3,,,,
+,5,Confirm we have a signed Admission Agreement for RP,,BOM for the Resident's facility,3,,,,
+,6,Immediately turn account over to collections,,BOM for the Resident's facility,3,,,,
+,7,Immediately complete Rep Payee paperwork for Resident's liability payment,,BOM for the Resident's facility,3,,,,
+,8,"Meet with Administrator and Social Services to determine next steps, e.g. apply for guardianship, or begin IVD process.",,BOM for the Resident's facility,5,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Assisted Living Aging (Managed),1,Confirm Resident's waiver for their current stay is active,,BOM for the Resident's facility,5,Balance,"IF Resident is in AR Aging AND
+
+Payer Desc contains (
+""ADS"" ,
+""Bridgeview Company"", 
+""Inclusa ALF Medicaid""
+Community Care Assisted Living
+Family Care Assisted Living
+Lakeland Care Medicaid ALF
+Health Care Package Managed
+Health Care Package Medicaid
+) AND
+( 
+""60"" > $0.00 or 
+""90"" > $0.00 or
+""120"" > $0.00 or
+""150"" > $0.00 or
+""180"" > $0.00 or
+""210"" > $0.00 or
+""240"" > $0.00 or
+""270"" > $0.00 or
+""300"" > $0.00 or
+""330"" > $0.00 or
+""Bucket #13"" <> $0.00 
+)
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice,
+,2,"If no active waiver on file, then work with Housing Manager to immediately obtain",,BOM for the Resident's facility,5,,,,
+,3,Confirm claim was billed,,BOM for the Resident's facility,5,,,,
+,4,Determine why claim was not paid,"Based on denial code, take appropriate steps.  It not applicable mark this Task as Done.",BOM for the Resident's facility,5,,,,
+,5,"If denied for Claim Submission Error, then fix error, re-submit and track to ensure it pays",,BOM for the Resident's facility,5,,,,
+,6,"If a payment was made, determine why a balance remains",,BOM for the Resident's facility,5,,,,
+,7,"Take an action step to clear the remaining balance. Either:
+Review the care services paid for, review the rate for units authorized, confirm no Patient Responsibility exists",,BOM for the Resident's facility,5,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Clean up balances (version 1),1,Run AR Aging,"When you run the Aging set ""Balances less than: $1,000"" so that the report is filtered and focussed. ","IF ( Payer Type = ""Medicaid"" THEN
+
+    IF ( Payer Desc is NOT in 
+            (
+                MSHO Non Skilled
+                Managed Care Co-ins due from Medicaid (510)
+                Lakeland Care Medicaid
+                Managed Medicaid Therapy (330)
+                Care Wisconsin Medicaid
+                Coinsurance due from Managed Medicaid(510)
+                Managed Medicaid 1500 Therapy
+                UHC Community Medicaid  Plan
+                Community Care Medicaid 
+                Wisconsin Managed Medicaid RUGS
+                WI Managed /HMO Medicaid Standard Per Diem
+                Community Care Medicaid HMO
+                Inclusa Medicaid
+                Hospice Inclusa Managed Medicaid 
+                Insurance Outpatient Coins from Medicaid
+                MyChoice MCFC 
+                Health Care Package Medicaid
+                Inclusa ALF Medicaid
+                Lakeland Care Medicaid ALF
+                Community Care Assisted Living
+            ) 
+        )
+    THEN assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility   // it's true Medicaid
+    ELSE                                                                                                // it's not true Medicaid, rather it's Managed Medicaid
+        (  
+            IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+            IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+            IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+            IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+            IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+            ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+        )
+    )
+
+IF Payer type = ""Managed Care"" THEN
+  (  IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+     IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+     IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+     IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+     IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+     ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+  )
+
+IF Payer type = ""Private"" THEN assign to the BOM for the Resident's Facility
+
+IF ( 
+    Payer type in (""Medicare A"", Medicare B"") 
+         OR  
+    ( Payer Type = ""Outpatient"" AND Payer Desc = ""Outpatient Medicare B"" )  
+    ) 
+THEN assign to christine@edenseniorhc.com
+
+IF ( Payer Type = ""Outpatient"" AND Payer Desc is NOT ""Outpatient Medicare B"" )  
+THEN assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+
+",7,Balance,"manual trigger
+on the AR Detail page",Pamela Rice,
+,2,"Review balances under $1,000 ",,,7,,,,
+,3,Run Resident Transaction History,"1. Login to PCC > go to Admin > Reports > search for ""Transaction History"" report
+2. Enter resident number and Dates of Service
+3. Run report",,7,,,,
+,4,Confirm prior payment made,,,7,,,,
+,5,Locate EOB,,,7,,,,
+,6,Determine why there is a balance,,,7,,,,
+,7,Move appropriate Co-insurance if noted,,,7,,,,
+,8,Correct level or RUG if needed,,,7,,,,
+,9,Adjust balance as needed and approved,,,7,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Clean up balances (version 2),1,Run AR Aging,"When you run the Aging set ""Balances less than: $1,000"" so that the report is filtered and focussed. ","IF ( Payer Type = ""Medicaid"" THEN
+
+    IF ( Payer Desc is NOT in 
+            (
+                MSHO Non Skilled
+                Managed Care Co-ins due from Medicaid (510)
+                Lakeland Care Medicaid
+                Managed Medicaid Therapy (330)
+                Care Wisconsin Medicaid
+                Coinsurance due from Managed Medicaid(510)
+                Managed Medicaid 1500 Therapy
+                UHC Community Medicaid  Plan
+                Community Care Medicaid 
+                Wisconsin Managed Medicaid RUGS
+                WI Managed /HMO Medicaid Standard Per Diem
+                Community Care Medicaid HMO
+                Inclusa Medicaid
+                Hospice Inclusa Managed Medicaid 
+                Insurance Outpatient Coins from Medicaid
+                MyChoice MCFC 
+                Health Care Package Medicaid
+                Inclusa ALF Medicaid
+                Lakeland Care Medicaid ALF
+                Community Care Assisted Living
+            ) 
+        )
+    THEN assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility   // it's true Medicaid
+    ELSE                                                                                                // it's not true Medicaid, rather it's Managed Medicaid
+        (  
+            IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+            IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+            IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+            IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+            IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+            ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+        )
+    )
+
+IF Payer type = ""Managed Care"" THEN
+  (  IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+     IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+     IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+     IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+     IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+     ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+  )
+
+IF Payer type = ""Private"" THEN assign to the BOM for the Resident's Facility
+
+IF ( 
+    Payer type in (""Medicare A"", Medicare B"") 
+         OR  
+    ( Payer Type = ""Outpatient"" AND Payer Desc = ""Outpatient Medicare B"" )  
+    ) 
+THEN assign to christine@edenseniorhc.com
+
+IF ( Payer Type = ""Outpatient"" AND Payer Desc is NOT ""Outpatient Medicare B"" )  
+THEN assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+
+",7,Balance,"manual trigger
+on the AR Detail page",Pamela Rice,
+,2,"Review balances under $1,000 ",,,7,,,,
+,3,Run Resident Transaction History,"1. Login to PCC > go to Admin > Reports > search for ""Transaction History"" report
+2. Enter resident number and Dates of Service
+3. Run report",,7,,,,
+,4,Confirm prior payment made,,,7,,,,
+,5,Locate EOB.  Determine why there is a balance.,,,7,,,,
+,6,Move appropriate Co-insurance if noted,,,7,,,,
+,7,Correct level or RUG if needed,,,7,,,,
+,8,Adjust balance as needed and approved,,,7,,,,
+,,,,,,,,,
+,,,,,,,,,
+,,,,,,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,Status
+Co-Insurance Aging,1,Verify Medicare Paid Primary Charges,,"IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+",7,Balance,"IF Resident is in AR Aging AND
+
+Payer Desc contains ( 
+""Insurance Co-Insurance A"" OR 
+""Insurance Co-Insurance B""  ) 
+
+AND
+
+""30"" > $0.00 OR 
+""60"" > $0.00 OR ... OR  
+""360+"" <> $0.00 
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice,Assigned to the development team (AW-498)
+,2,Locate Medicare Remit under the resident in Ability by using Claims and search the resident. Determine if Claim crossed over to coinsurance payer by seeing if there is a 19 on the remit,,,7,,,,
+,4,Call Insurance Company and inquire as to status,,,7,,,,
+,5,Mail or resend claim with Medicare Remit as needed.,,,7,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Get Continuing Auth (version 1),1,Review initial auth and locate Case Manager from Insurance.,Review PCC for all auth information.,BOM for the Resident's facility,5,Balance,"IF Patient is in ""AR Aging"" report AND
+
+(  Payer Type = ""Medicaid"" 
+
+AND 
+
+Payer Desc is 
+NOT =""Wisconsin Medicaid"" AND 
+NOT contains (""coinsurance"" OR ""Co-Insurance"")AND
+NOT =""Hospice Wisconsin Medicaid"" AND
+NOT = ""Hospice Minnesota Medicaid (700)"" AND
+NOT = ""Hospice Medicaid Pending-Minnesota (320)"" AND
+NOT = ""Hospice Wisconsin Medicaid Pending"" AND
+NOT = ""Medicaid Minnesota (300)""
+NOT = ""Medicaid Therapy Minnesota (330)""
+NOT contains (""Pending"" OR ""pending"")
+
+AND
+""Current"" > 0 OR ""30"" > 0
+
+)
+
+OR
+
+(  Payer Type = ""Managed Care"" AND 
+Payer Desc is NOT = ""Wisconsin 30 Day Mandate Ins"" AND
+""Current ""> 0 OR ""30"" > 0
+)
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow (archived OR non-archived)
+i.e. if Get Cont Auth was archived (due $0 balance, or another workflow was triggered), do not trigger it again.  Let Admin trigger this workflow manually",Pamela Rice,
+,2,Confirm case manager assigned with insurance contact info,,BOM for the Resident's facility,5,,,,
+,3,Work with MDS and therapy to submit request for continuing auth,,BOM for the Resident's facility,5,,,,
+,4,Obtain a copy of the actual authorization and enter all data into PCC and on tracker and save auth in PCC,,BOM for the Resident's facility,5,,,,
+,5,Check if there are balances in other aging buckets for this Payer Source and confirm auth matches what is sitting in aging and proceed with collection efforts,"1. Review auth information with what is on the claim you billed. 
+2. If all is correct review revenue codes billed on claim. 
+3. Did you bill a 0192 instead of a 0120? 
+4. Did the claim have correct RUG/PDPM on it?","IF ( Payer Type = ""Medicaid"" THEN
+
+    IF ( Payer Desc is NOT in 
+            (
+                MSHO Non Skilled
+                Managed Care Co-ins due from Medicaid (510)
+                Lakeland Care Medicaid
+                Managed Medicaid Therapy (330)
+                Care Wisconsin Medicaid
+                Coinsurance due from Managed Medicaid(510)
+                Managed Medicaid 1500 Therapy
+                UHC Community Medicaid  Plan
+                Community Care Medicaid 
+                Wisconsin Managed Medicaid RUGS
+                WI Managed /HMO Medicaid Standard Per Diem
+                Community Care Medicaid HMO
+                Inclusa Medicaid
+                Hospice Inclusa Managed Medicaid 
+                Insurance Outpatient Coins from Medicaid
+                MyChoice MCFC 
+                Health Care Package Medicaid
+                Inclusa ALF Medicaid
+                Lakeland Care Medicaid ALF
+                Community Care Assisted Living
+            ) 
+        )
+    THEN assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility   // it's true Medicaid
+    ELSE                                                                                                // it's not true Medicaid, rather it's Managed Medicaid
+        (  
+            IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+            IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+            IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+            IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+            IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+            ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+        )
+    )
+
+IF Payer type = ""Managed Care"" THEN
+  (  IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+     IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+     IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+     IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+     IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+     ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+  )",5,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Get Continuing Auth (version 2),1,Review initial auth and locate Case Manager from Insurance.  Confirm case manager assigned with insurance contact info,Review PCC for all auth information.,BOM for the Resident's facility,5,Balance,"IF Patient is in ""AR Aging"" report AND
+
+(  Payer Type = ""Medicaid"" 
+
+AND 
+
+Payer Desc is 
+NOT =""Wisconsin Medicaid"" AND 
+NOT contains (""coinsurance"" OR ""Co-Insurance"")AND
+NOT =""Hospice Wisconsin Medicaid"" AND
+NOT = ""Hospice Minnesota Medicaid (700)"" AND
+NOT = ""Hospice Medicaid Pending-Minnesota (320)"" AND
+NOT = ""Hospice Wisconsin Medicaid Pending"" AND
+NOT = ""Medicaid Minnesota (300)""
+NOT = ""Medicaid Therapy Minnesota (330)""
+NOT contains (""Pending"" OR ""pending"")
+
+AND
+""Current"" > 0 OR ""30"" > 0
+
+)
+
+OR
+
+(  Payer Type = ""Managed Care"" AND 
+Payer Desc is NOT = ""Wisconsin 30 Day Mandate Ins"" AND
+""Current ""> 0 OR ""30"" > 0
+)
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow (archived OR non-archived)
+i.e. if Get Cont Auth was archived (due $0 balance, or another workflow was triggered), do not trigger it again.  Let Admin trigger this workflow manually",Pamela Rice,
+,2,Work with MDS and therapy to submit request for continuing auth,,BOM for the Resident's facility,5,,,,
+,3,Obtain a copy of the actual authorization and enter all data into PCC and on tracker and save auth in PCC,,BOM for the Resident's facility,5,,,,
+,4,Check if there are balances in other aging buckets for this Payer Source and confirm auth matches what is sitting in aging and proceed with collection efforts,"1. Review auth information with what is on the claim you billed. 
+2. If all is correct review revenue codes billed on claim. 
+3. Did you bill a 0192 instead of a 0120? 
+4. Did the claim have correct RUG/PDPM on it?","IF ( Payer Type = ""Medicaid"" THEN
+
+    IF ( Payer Desc is NOT in 
+            (
+                MSHO Non Skilled
+                Managed Care Co-ins due from Medicaid (510)
+                Lakeland Care Medicaid
+                Managed Medicaid Therapy (330)
+                Care Wisconsin Medicaid
+                Coinsurance due from Managed Medicaid(510)
+                Managed Medicaid 1500 Therapy
+                UHC Community Medicaid  Plan
+                Community Care Medicaid 
+                Wisconsin Managed Medicaid RUGS
+                WI Managed /HMO Medicaid Standard Per Diem
+                Community Care Medicaid HMO
+                Inclusa Medicaid
+                Hospice Inclusa Managed Medicaid 
+                Insurance Outpatient Coins from Medicaid
+                MyChoice MCFC 
+                Health Care Package Medicaid
+                Inclusa ALF Medicaid
+                Lakeland Care Medicaid ALF
+                Community Care Assisted Living
+            ) 
+        )
+    THEN assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility   // it's true Medicaid
+    ELSE                                                                                                // it's not true Medicaid, rather it's Managed Medicaid
+        (  
+            IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+            IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+            IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+            IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+            IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+            ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+        )
+    )
+
+IF Payer type = ""Managed Care"" THEN
+  (  IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+     IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+     IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+     IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+     IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+     ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+  )",5,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Managed Care (PT Part B) (version 1),1,Complete therapy verification form prior to therapy starting and save in PCC,This form is to be completed by BOM and signed off on by both therapist and BOM and uploaded to PCC.,BOM for the Resident's facility,2,Resident,"IF the patient is in the Optima Census
+AND there's a new Start Date (SOC) for this discipline
+THEN trigger this Workflow for this SOC
+
+Note for developers add exception handling:
+AND
+the Resident does not already have this workflow non-archived
+
+Per Pamela:
+the resident can have this workflow multiple times in their lifetime",Pamela Rice,
+,2,Run eligibility to verify payer and save in PCC,"All residents starting therapy must have an eligibility ran for both Medicare and believed payer and saved in PCC dated as April Medicare eligibility, etc.",BOM for the Resident's facility,2,,,,
+,3,Work with therapist to submit authorization request,Therapist will give BOM info to Fax. BOM must confirm received by managed care or Medicaid.,BOM for the Resident's facility,2,,,,
+,4,Confirm insurance case manager contact info for auth follow up,,BOM for the Resident's facility,2,,,,
+,5,Obtain a copy of the authorization request,Do not put your request away until you have received an auth or notice back.,BOM for the Resident's facility,2,,,,
+,6,Obtain a copy of the actual authorization and upload to PCC,Once received label and save into PCC.,BOM for the Resident's facility,7,,,,
+,7,"Enter Auth info on both Auth tracker and PCC separating auths as needed for PT, include number of units authorized and dates","1. Auth tracker needs a line for each type of therapy. 
+2. Auth in PCC needs to be for each discipline pick one under auth type in PCC AR insurance.",BOM for the Resident's facility,8,,,,
+,8,Include Auth begin and end date,,BOM for the Resident's facility,8,,,,
+,9,Bill claim,"1. Review therapy charges with therapy auth and make sure auth for each discipline is on Claim.
+2. Review Value Codes for each discipline.","IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+",45,,,,
+,10,Confirm claim received by Payer in Ability,"1. In Ability copy claim as needed for Managed Medicaid Claims. 
+2. Copy claim and change just the auth by simply putting physical therapy auth on one claim and billing, speech on another and ot on another.  You do not have to delete the other charges, just change the auth.",,45,,,,
+,11,"If not paid within 45 days, call to follow up","1. Check portal immediately and all EOB's to see why denied. 
+2. Begin actively calling provider and confirming errors that need to be fixed.",,45,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Managed Care (PT Part B) (version 2),1,Run eligibility to verify payer and save in PCC.  Complete therapy verification form prior to therapy starting and save in PCC,"1. All residents starting therapy must have an eligibility ran for both Medicare and believed payer and saved in PCC dated as April Medicare eligibility, etc.
+2. The form is to be completed by BOM and signed off on by both therapist and BOM and uploaded to PCC.",BOM for the Resident's facility,2,Resident,"IF the patient is in the Optima Census
+AND there's a new Start Date (SOC) for this discipline
+THEN trigger this Workflow for this SOC
+
+Note for developers add exception handling:
+AND
+the Resident does not already have this workflow non-archived
+
+Per Pamela:
+the resident can have this workflow multiple times in their lifetime",Pamela Rice,
+,2,Work with therapist to submit authorization request,Therapist will give BOM info to Fax. BOM must confirm received by managed care or Medicaid.,BOM for the Resident's facility,2,,,,
+,3,Confirm insurance case manager contact info for auth follow up,,BOM for the Resident's facility,2,,,,
+,4,Obtain a copy of the authorization request.  Obtain a copy of the actual authorization and upload to PCC,"Do not put your request away until you have received an auth or notice back.
+Once received label and save into PCC.",BOM for the Resident's facility,2,,,,
+,5,"Enter Auth info on both Auth tracker and PCC separating auths as needed for PT, include number of units authorized and dates.   Include Auth begin and end date","1. Auth tracker needs a line for each type of therapy. 
+2. Auth in PCC needs to be for each discipline pick one under auth type in PCC AR insurance.",BOM for the Resident's facility,8,,,,
+,6,Bill claim.  Confirm claim received by Payer in Ability,"1. Review therapy charges with therapy auth and make sure auth for each discipline is on Claim.
+2. Review Value Codes for each discipline.
+3. In Ability copy claim as needed for Managed Medicaid Claims. 
+4. Copy claim and change just the auth by simply putting physical therapy auth on one claim and billing, speech on another and ot on another.  You do not have to delete the other charges, just change the auth.","IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+",45,,,,
+,7,"If not paid within 45 days, call to follow up","1. Check portal immediately and all EOB's to see why denied. 
+2. Begin actively calling provider and confirming errors that need to be fixed.",,45,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Managed Care (OT Part B) (version 1),1,Complete therapy verification form prior to therapy starting and save in PCC,This form is to be completed by BOM and signed off on by both therapist and BOM and uploaded to PCC.,BOM for the Resident's facility,2,Resident,"IF the patient is in the Optima Census
+AND there's a new Start Date (SOC) for this discipline
+THEN trigger this Workflow for this SOC
+
+Note for developers add exception handling:
+AND
+the Resident does not already have this workflow non-archived
+
+Per Pamela:
+the resident can have this workflow multiple times in their lifetime",Pamela Rice,
+,2,Run eligibility to verify payer and save in PCC,"All residents starting therapy must have an eligibility ran for both Medicare and believed payer and saved in PCC dated as April Medicare eligibility, etc.",BOM for the Resident's facility,2,,,,
+,3,Work with therapist to submit authorization request,Therapist will give BOM info to Fax. BOM must confirm received by managed care or Medicaid.,BOM for the Resident's facility,2,,,,
+,4,Confirm insurance case manager contact info for auth follow up,,BOM for the Resident's facility,2,,,,
+,5,Obtain a copy of the authorization request,Do not put your request away until you have received an auth or notice back.,BOM for the Resident's facility,2,,,,
+,6,Obtain a copy of the actual authorization and upload to PCC,Once received label and save into PCC.,BOM for the Resident's facility,7,,,,
+,7,"Enter Auth info on both Auth tracker and PCC separating auths as needed for OT, include number of units authorized and dates","1. Auth tracker needs a line for each type of therapy. 
+2. Auth in PCC needs to be for each discipline pick one under auth type in PCC AR insurance.",BOM for the Resident's facility,8,,,,
+,8,Include Auth begin and end date,,BOM for the Resident's facility,8,,,,
+,9,Bill claim,"1. Review therapy charges with therapy auth and make sure auth for each discipline is on Claim. 
+2. Review Value Codes for each discipline.","IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+",45,,,,
+,10,Confirm claim received by Payer in Ability,"1. In Ability copy claim as needed for Managed Medicaid Claims. 
+2. Copy claim and change just the auth by simply putting physical therapy auth on one claim and billing, speech on another and ot on another.  You do not have to delete the other charges, just change the auth.",,45,,,,
+,11,"If not paid within 45 days, call to follow up","1. Check portal immediately and all EOB's to see why denied. 
+2. Begin actively calling provider and confirming errors that need to be fixed.",,45,,,,
+,,,,,,,,,
+,,,,,,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Managed Care (OT Part B) (version 2),1,Run eligibility to verify payer and save in PCC.  Complete therapy verification form prior to therapy starting and save in PCC,"1. All residents starting therapy must have an eligibility ran for both Medicare and believed payer and saved in PCC dated as April Medicare eligibility, etc.
+2. The form is to be completed by BOM and signed off on by both therapist and BOM and uploaded to PCC.",BOM for the Resident's facility,2,Resident,"IF the patient is in the Optima Census
+AND there's a new Start Date (SOC) for this discipline
+THEN trigger this Workflow for this SOC
+
+Note for developers add exception handling:
+AND
+the Resident does not already have this workflow non-archived
+
+Per Pamela:
+the resident can have this workflow multiple times in their lifetime",Pamela Rice,
+,2,Work with therapist to submit authorization request,Therapist will give BOM info to Fax. BOM must confirm received by managed care or Medicaid.,BOM for the Resident's facility,2,,,,
+,3,Confirm insurance case manager contact info for auth follow up,,BOM for the Resident's facility,2,,,,
+,4,Obtain a copy of the authorization request.  Obtain a copy of the actual authorization and upload to PCC,"Do not put your request away until you have received an auth or notice back.
+Once received label and save into PCC.",BOM for the Resident's facility,2,,,,
+,5,"Enter Auth info on both Auth tracker and PCC separating auths as needed for PT, include number of units authorized and dates.   Include Auth begin and end date","1. Auth tracker needs a line for each type of therapy. 
+2. Auth in PCC needs to be for each discipline pick one under auth type in PCC AR insurance.",BOM for the Resident's facility,8,,,,
+,6,Bill claim.  Confirm claim received by Payer in Ability,"1. Review therapy charges with therapy auth and make sure auth for each discipline is on Claim.
+2. Review Value Codes for each discipline.
+3. In Ability copy claim as needed for Managed Medicaid Claims. 
+4. Copy claim and change just the auth by simply putting physical therapy auth on one claim and billing, speech on another and ot on another.  You do not have to delete the other charges, just change the auth.","IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+",45,,,,
+,7,"If not paid within 45 days, call to follow up","1. Check portal immediately and all EOB's to see why denied. 
+2. Begin actively calling provider and confirming errors that need to be fixed.",,45,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+"Managed Care (ST Part B)
+ (version 1)",1,Complete therapy verification form prior to therapy starting and save in PCC,This form is to be completed by BOM and signed off on by both therapist and BOM and uploaded to PCC.,BOM for the Resident's facility,2,Resident,"IF the patient is in the Optima Census
+AND there's a new Start Date (SOC) for this discipline
+THEN trigger this Workflow for this SOC
+
+Note for developers add exception handling:
+AND
+the Resident does not already have this workflow non-archived
+
+Per Pamela:
+the resident can have this workflow multiple times in their lifetime",Pamela Rice,
+,2,Run eligibility to verify payer and save in PCC,"All residents starting therapy must have an eligibility ran for both Medicare and believed payer and saved in PCC dated as April Medicare eligibility, etc.",BOM for the Resident's facility,2,,,,
+,3,Work with therapist to submit authorization request,Therapist will give BOM info to Fax. BOM must confirm received by managed care or Medicaid.,BOM for the Resident's facility,2,,,,
+,4,Confirm insurance case manager contact info for auth follow up,,BOM for the Resident's facility,2,,,,
+,5,Obtain a copy of the authorization request,Do not put your request away until you have received an auth or notice back.,BOM for the Resident's facility,2,,,,
+,6,Obtain a copy of the actual authorization and upload to PCC,Once received label and save into PCC.,BOM for the Resident's facility,7,,,,
+,7,"Enter Auth info on both Auth tracker and PCC separating auths as needed for ST, include number of units authorized and dates","1. Auth tracker needs a line for each type of therapy. 
+2. Auth in PCC needs to be for each discipline pick one under auth type in PCC AR insurance.",BOM for the Resident's facility,8,,,,
+,8,Include Auth begin and end date,,BOM for the Resident's facility,8,,,,
+,9,Bill claim,"1. Review therapy charges with therapy auth and make sure auth for each discipline is on Claim. 
+2. Review Value Codes for each discipline.","IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+",45,,,,
+,10,Confirm claim received by Payer in Ability,"1. In Ability copy claim as needed for Managed Medicaid Claims. 
+2. Copy claim and change just the auth by simply putting physical therapy auth on one claim and billing, speech on another and ot on another.  You do not have to delete the other charges, just change the auth.",,45,,,,
+,11,"If not paid within 45 days, call to follow up",Check portal immediately and all EOB's to see why denied. Begin actively calling provider and confirming errors that need to be fixed.,,45,,,,
+,,,,,,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+"Managed Care (ST Part B)
+ (version 2)",1,Run eligibility to verify payer and save in PCC.  Complete therapy verification form prior to therapy starting and save in PCC,"1. All residents starting therapy must have an eligibility ran for both Medicare and believed payer and saved in PCC dated as April Medicare eligibility, etc.
+2. The form is to be completed by BOM and signed off on by both therapist and BOM and uploaded to PCC.",BOM for the Resident's facility,2,Resident,"IF the patient is in the Optima Census
+AND there's a new Start Date (SOC) for this discipline
+THEN trigger this Workflow for this SOC
+
+Note for developers add exception handling:
+AND
+the Resident does not already have this workflow non-archived
+
+Per Pamela:
+the resident can have this workflow multiple times in their lifetime",Pamela Rice,
+,2,Work with therapist to submit authorization request,Therapist will give BOM info to Fax. BOM must confirm received by managed care or Medicaid.,BOM for the Resident's facility,2,,,,
+,3,Confirm insurance case manager contact info for auth follow up,,BOM for the Resident's facility,2,,,,
+,4,Obtain a copy of the authorization request.  Obtain a copy of the actual authorization and upload to PCC,"Do not put your request away until you have received an auth or notice back.
+Once received label and save into PCC.",BOM for the Resident's facility,2,,,,
+,5,"Enter Auth info on both Auth tracker and PCC separating auths as needed for PT, include number of units authorized and dates.   Include Auth begin and end date","1. Auth tracker needs a line for each type of therapy. 
+2. Auth in PCC needs to be for each discipline pick one under auth type in PCC AR insurance.",BOM for the Resident's facility,8,,,,
+,6,Bill claim.  Confirm claim received by Payer in Ability,"1. Review therapy charges with therapy auth and make sure auth for each discipline is on Claim.
+2. Review Value Codes for each discipline.
+3. In Ability copy claim as needed for Managed Medicaid Claims. 
+4. Copy claim and change just the auth by simply putting physical therapy auth on one claim and billing, speech on another and ot on another.  You do not have to delete the other charges, just change the auth.","IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+",45,,,,
+,7,"If not paid within 45 days, call to follow up","1. Check portal immediately and all EOB's to see why denied. 
+2. Begin actively calling provider and confirming errors that need to be fixed.",,45,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Managed Care (room and board) Initial upon Admission (version 1),1,Confirm admission team and  Eden case manager  submitted clinical information and are getting managed care auth,Review all Hospital referral information saved into PCC,BOM for the Resident's facility,1,Resident,"IF Resident appears on the Action Summary report 
+
+AND Action Code is ""AA"" or ""RA"" 
+
+AND Payer is NOT (
+
+Medicare Wisconsin (WI)
+Medicare Minnesota (MN)
+Wisconsin Medicaid
+Medicaid Minnesota (300)
+Private Pay Wisconsin
+Private Pay Minnesota Rugs
+Private Pay
+Private Pay Levels (000)
+Hospice Private Levels (710)
+Hospice Private WI
+Hospice Private MN
+Hospice Private Levels MM
+Medicaid Pending-Wisconsin
+Medicaid Pending-Minnesota (320)
+Hospice Medicaid Pending-Minnesota (320)
+Hospice Wisconsin Medicaid Pending
+Medicaid Co-Insurance Pending 
+
+)
+
+THEN trigger this Workflow
+
+Developer note: 
+- the Action Summary report is imported once per day, with records created the previous day
+- no exception handling needed",Pamela Rice,
+,2,Confirm Insurance case manager assigned,Review Insurance Verification done by Admissions is saved into PCC,BOM for the Resident's facility,7,,,,
+,3,Obtain a copy of the authorization request and upload to PCC,Use Portals or work with Insurance co and save into a pdf and upload into PCC labeling it with month and insurance name auth.,BOM for the Resident's facility,7,,,,
+,4,Obtain a copy of the actual authorization upload to PCC,,BOM for the Resident's facility,7,,,,
+,5,Enter Auth info on both Auth tracker and PCC,"1. Go into AR Insurance in PCC. 
+2. Click Add auth under the payer you are adding. 
+3. Enter Auth Type, Auth Status, Auth Number and Dates of coverage for the auth.  
+4. Pick an end date even if it is for review in 7 days so that it appears on your dashboard.  
+5. Add resident to your managed care tracker for compliance.",BOM for the Resident's facility,7,,,,
+,6,Include Auth begin and end date,Put an end date to remind you a review is due.,BOM for the Resident's facility,7,,,,
+,7,Follow up with update on auth throughout month,Work with MDS and therapy team 48 hours in advance of when next review is due to insurance.,BOM for the Resident's facility,7,,,,
+,8,Bill claim,"1. Confirm Auth is correct. 
+2. Confirm PDPM is correct and or Level during Triple Check. 
+3. Bill Claim to Ability. 
+4. Watch for any denial or rejection.","IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+",45,,,,
+,9,Confirm claim received by Payer in Ability,"1. Bill Claim. 
+2. Fix errors 
+3. Check in 48 hours to make sure claim didn't reject in Ability. 
+4.  Check portals in 5 days to see if Claim is pending.",,45,,,,
+,10,"If not paid within 45 days, call to follow up","1. Review status in Insurance Portal. 
+2. Call and find status with insurance. 
+3. Put reference number from call into PCC collection notes for that payer.",,45,,,,
+,,,,,,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Managed Care (room and board) Initial upon Admission (version 2),1,Confirm admission team and  Eden case manager  submitted clinical information and are getting managed care auth;  Obtain a copy of the authorization request and upload to PCC,Review all Hospital referral information saved into PCC,BOM for the Resident's facility,2,Resident,"IF Resident appears on the Action Summary report 
+
+AND Action Code is ""AA"" or ""RA"" 
+
+AND Payer is NOT (
+
+Medicare Wisconsin (WI)
+Medicare Minnesota (MN)
+Wisconsin Medicaid
+Medicaid Minnesota (300)
+Private Pay Wisconsin
+Private Pay Minnesota Rugs
+Private Pay
+Private Pay Levels (000)
+Hospice Private Levels (710)
+Hospice Private WI
+Hospice Private MN
+Hospice Private Levels MM
+Medicaid Pending-Wisconsin
+Medicaid Pending-Minnesota (320)
+Hospice Medicaid Pending-Minnesota (320)
+Hospice Wisconsin Medicaid Pending
+Medicaid Co-Insurance Pending 
+
+)
+
+THEN trigger this Workflow
+
+Developer note: 
+- the Action Summary report is imported once per day, with records created the previous day
+- no exception handling needed",Pamela Rice,
+,2,Confirm Insurance case manager assigned,Review Insurance Verification done by Admissions is saved into PCC,BOM for the Resident's facility,7,,,,
+,3,Obtain a copy of the actual authorization upload to PCC.   Enter Auth info on both Auth tracker and PCC.  Include Auth begin and end date,"1. Go into AR Insurance in PCC. 
+2. Click Add auth under the payer you are adding. 
+3. Enter Auth Type, Auth Status, Auth Number and Dates of coverage for the auth.  
+4. Pick an end date even if it is for review in 7 days so that it appears on your dashboard.  
+5. Add resident to your managed care tracker for compliance.
+6. Put an end date to remind you a review is due.",BOM for the Resident's facility,7,,,,
+,4,Follow up with update on auth throughout month,Work with MDS and therapy team 48 hours in advance of when next review is due to insurance.,BOM for the Resident's facility,7,,,,
+,5,Bill claim.  Confirm claim received by Payer in Ability,"1. Confirm Auth is correct. 
+2. Confirm PDPM is correct and or Level during Triple Check. 
+3. Bill Claim to Ability. 
+4. Watch for any denial or rejection.
+5. Fix errors 
+6. Check in 48 hours to make sure claim didn't reject in Ability. 
+7.  Check portals in 5 days to see if Claim is pending.","IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+",45,,,,
+,6,"If not paid within 45 days, call to follow up","1. Review status in Insurance Portal. 
+2. Call and find status with insurance. 
+3. Put reference number from call into PCC collection notes for that payer.",,45,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Managed Care Aging (version 1),1,Confirm claim was billed and accepted in Ability,,"IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+",7,Balance,"IF Resident is in AR Aging AND
+
+Payer Type = ""Managed Care"" AND
+
+""60"" > $0.00 OR ... OR  ""360+"" <> $0.00 
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice,
+,2,"If status is not Paid, then immediately place a call to Insurance Company",,,7,,,,
+,3,Create a Task in ARP Workflows,,,7,,,,
+,4,"Following the call, enter your call notes into PCC, including the Task you created to get this claim paid",,,7,,,,
+,5,"If the balance is UNDER $3,000, do the following:",,,7,,,,
+,6,Run the Resident Transaction History for the month showing the balance,"1. Login to PCC > go to Admin > Reports > search for ""Transaction History"" report
+2. Enter resident number and Dates of Service
+3. Run report",,7,,,,
+,7,"If the report shows a payment was posted, review EOB and determine the cause of the remaining balance ",,,7,,,,
+,8,"Based on cause either: move to coinsurance, get additional auth, or prepare an adjustment batch",,,7,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Managed Care Aging (version 2),1,Confirm claim was billed and accepted in Ability,,"IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+",7,Balance,"IF Resident is in AR Aging AND
+
+Payer Type = ""Managed Care"" AND
+
+""60"" > $0.00 OR ... OR  ""360+"" <> $0.00 
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice,
+,2,"If status is not Paid, then immediately place a call to Insurance Company.  Following the call, enter your call notes into PCC.",,,7,,,,
+,3,"Run the Resident Transaction History for the month showing the balance.  If the report shows a payment was posted, review EOB and determine the cause of the remaining balance ","1. Login to PCC > go to Admin > Reports > search for ""Transaction History"" report
+2. Enter resident number and Dates of Service
+3. Run report",,7,,,,
+,4,"Based on cause either: move to coinsurance, get additional auth, or prepare an adjustment batch",,,7,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Managed Medicaid Aging (version 1),1,Confirm Resident's eligibility for Managed Medicaid for open balance,,"IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+",7,Balance,"IF Resident is in AR Aging AND
+
+Payer Type = ""Medicaid"" AND
+
+Payer Desc is in 
+(
+MSHO Non Skilled
+Managed Care Co-ins due from Medicaid (510)
+Lakeland Care Medicaid
+Managed Medicaid Therapy (330)
+Care Wisconsin Medicaid
+Coinsurance due from Managed Medicaid(510)
+Managed Medicaid 1500 Therapy
+UHC Community Medicaid  Plan
+Community Care Medicaid 
+Wisconsin Managed Medicaid RUGS
+WI Managed /HMO Medicaid Standard Per Diem
+Community Care Medicaid HMO
+Inclusa Medicaid
+Hospice Inclusa Managed Medicaid 
+Insurance Outpatient Coins from Medicaid
+MyChoice MCFC 
+Health Care Package Medicaid
+Inclusa ALF Medicaid
+Lakeland Care Medicaid ALF
+Community Care Assisted Living
+) AND 
+
+
+(  ""60"" > $0.00 or... or  ""360+"" <> $0.00  )
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice ,
+,2,Confirm claim was billed,,,7,,,,
+,3,Determine why claim was not paid,,,7,,,,
+,4,"If denied for No Eligibility, then immediately work with County to determine cause","Based on denial code, take appropriate steps.  It not applicable mark this Task as Done.",,7,,,,
+,5,"Determine if payment was made, or error'ed out","Based on denial code, take appropriate steps.  It not applicable mark this Task as Done.",,7,,,,
+,6,"If denied for No Authorization, then immediately work with Facility to determine if there is an Auth.  If no Auth, obtain an auth.",,,7,,,,
+,7,"If a payment was made, determine why a balance remains",,,7,,,,
+,8,"Take an action step to clear the remaining balance. Either:
+Review the RUG the claim was paid at, review the auth for units authorized, confirm no Patient Liability exists",,,7,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Managed Medicaid Aging (version 2),1,Confirm Resident's eligibility for Managed Medicaid for open balance,,"IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+",7,Balance,"IF Resident is in AR Aging AND
+
+Payer Type = ""Medicaid"" AND
+
+Payer Desc is in 
+(
+MSHO Non Skilled
+Managed Care Co-ins due from Medicaid (510)
+Lakeland Care Medicaid
+Managed Medicaid Therapy (330)
+Care Wisconsin Medicaid
+Coinsurance due from Managed Medicaid(510)
+Managed Medicaid 1500 Therapy
+UHC Community Medicaid  Plan
+Community Care Medicaid 
+Wisconsin Managed Medicaid RUGS
+WI Managed /HMO Medicaid Standard Per Diem
+Community Care Medicaid HMO
+Inclusa Medicaid
+Hospice Inclusa Managed Medicaid 
+Insurance Outpatient Coins from Medicaid
+MyChoice MCFC 
+Health Care Package Medicaid
+Inclusa ALF Medicaid
+Lakeland Care Medicaid ALF
+Community Care Assisted Living
+) AND 
+
+
+(  ""60"" > $0.00 or... or  ""360+"" <> $0.00  )
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice ,
+,2,Confirm claim was billed and received by the Payer,,,7,,,,
+,3,Determine why claim was not paid.  Or if payment was made why there is a balance.  Or why it error'ed out.,"Based on denial code, take appropriate steps.  It not applicable mark this Task as Done.",,7,,,,
+,4,"If denied for No Eligibility, then immediately work with County to determine cause","Based on denial code, take appropriate steps.  It not applicable mark this Task as Done.",,7,,,,
+,5,"If denied for No Authorization, then immediately work with Facility to determine if there is an Auth.  If no Auth, obtain an auth.",,,7,,,,
+,6,"Take an action step to clear the remaining balance. Either:
+Review the RUG the claim was paid at, review the auth for units authorized, confirm no Patient Liability exists",,,7,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+MCD Hospice,1,Run eligibility in the portal (MN-ITS) to determine eligibility for LTC,,BOM for the Resident's facility,1,Balance,"manual trigger
+on the AR Detail page",Pamela Rice,
+,2,Confirm Hospice election form uploaded to PCC,,BOM for the Resident's facility,1,,,,
+,3,Reach out to the Hospice company to determine where payment is,,BOM for the Resident's facility,45,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Medicaid Census (version 1),1,Run eligibility in the MEDICAID portal  to determine eligibility for LTC upon admission and monthly,Run forward health from date of service out a year and save eligibility in PCC.,BOM for the Resident's facility,1,Resident,"IF Resident appears in the """"Action Summary"""" report 
+AND Action code ""PC"" or ""AA"" or ""RA""
+AND Payer (col N, i.e.the new payer) contains ""Medicaid""
+
+THEN trigger this Workflow
+
+Developer note: 
+- the Action Summary report is imported once per day, with records created the previous day
+- no exception handling needed
+
+
+
+
+
+
+
+
+
+",Pamela Rice,
+,2,Complete required forms for LTC,,BOM for the Resident's facility,7,,,,
+,3,Upload completed forms to PCC,,BOM for the Resident's facility,7,,,,
+,4,Contact county case worker and enter county caseworker info in PCC demographics and collection notes,,BOM for the Resident's facility,7,,,,
+,5,Confirm if under Managed Medicaid payer first or primary that all managed medicaid communication forms are completed,,BOM for the Resident's facility,7,,,,
+,6,Bill Medicaid coinsurance when Medicare/skilled payer source pays and track for payment or for Medicare Bad Debt,Go into Forward Health and enter prior insurance information to get coinsurance paid. ,BOM for the Resident's facility,20,,,,
+,7,Bill all therapy through Ability or portal for Medicaid,For Wisconsin you need to use 1500 Professional Claim.,BOM for the Resident's facility,20,,,,
+,8,Determine if there are claim errors and fix,,BOM for the Resident's facility,20,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Medicaid Census (version 2),1,Run eligibility in the MEDICAID portal  to determine eligibility for LTC upon admission and monthly,Run forward health from date of service out a year and save eligibility in PCC.,BOM for the Resident's facility,1,Resident,"IF Resident appears in the """"Action Summary"""" report 
+AND Action code ""PC"" or ""AA"" or ""RA""
+AND Payer (col N, i.e.the new payer) contains ""Medicaid""
+
+THEN trigger this Workflow
+
+Developer note: 
+- the Action Summary report is imported once per day, with records created the previous day
+- no exception handling needed
+
+
+
+
+
+
+
+
+
+",Pamela Rice,
+,2,"If under Managed Medicaid payer, confirm communication forms are completed and uploaded to PCC.  Completed required forms for LTC as needed.",,BOM for the Resident's facility,7,,,,
+,3,Contact county case worker and enter county caseworker info in PCC demographics and collection notes.  Also confirm Patient Liability due.,,BOM for the Resident's facility,7,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Medicaid Aging (version 1),1,Confirm Resident's eligibility for Medicaid for open balance,,BOM for the Resident's facility,7,Balance,"IF Resident is in AR Aging AND
+
+Payer Type = ""Medicaid"" AND
+
+Payer Desc is NOT in 
+(
+MSHO Non Skilled
+Managed Care Co-ins due from Medicaid (510)
+Lakeland Care Medicaid
+Managed Medicaid Therapy (330)
+Care Wisconsin Medicaid
+Coinsurance due from Managed Medicaid(510)
+Managed Medicaid 1500 Therapy
+UHC Community Medicaid  Plan
+Community Care Medicaid 
+Wisconsin Managed Medicaid RUGS
+WI Managed /HMO Medicaid Standard Per Diem
+Community Care Medicaid HMO
+Inclusa Medicaid
+Hospice Inclusa Managed Medicaid 
+Insurance Outpatient Coins from Medicaid
+MyChoice MCFC 
+Health Care Package Medicaid
+Inclusa ALF Medicaid
+Lakeland Care Medicaid ALF
+Community Care Assisted Living
+) AND 
+
+Payer Desc does NOT contain (""pending"" or ""Pending"") AND
+
+""60"" > $0.00 or... or  ""360+"" <> $0.00 
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice ,
+,2,Confirm claim was billed,,BOM for the Resident's facility,7,,,,
+,3,Determine why claim was not paid,,BOM for the Resident's facility,7,,,,
+,4,"If denied for No Eligibility, then immediately work with County to determine cause","Based on denial code, take appropriate steps.  It not applicable mark this Task as Done.",BOM for the Resident's facility,7,,,,
+,5,"If denied for LOC, then work with MDS and State to correct","Based on denial code, take appropriate steps.  It not applicable mark this Task as Done.",BOM for the Resident's facility,7,,,,
+,6,"If denied for Claim Submission Error, then fix error, re-submit and track to ensure it pays","Based on denial code, take appropriate steps.  It not applicable mark this Task as Done.",BOM for the Resident's facility,7,,,,
+,,,,,,,,,
+,,,,,,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Medicaid Aging (version 2),1,Confirm Resident's eligibility for Medicaid for open balance.  And confirm claim was billed,,BOM for the Resident's facility,7,Balance,"IF Resident is in AR Aging AND
+
+Payer Type = ""Medicaid"" AND
+
+Payer Desc is NOT in 
+(
+MSHO Non Skilled
+Managed Care Co-ins due from Medicaid (510)
+Lakeland Care Medicaid
+Managed Medicaid Therapy (330)
+Care Wisconsin Medicaid
+Coinsurance due from Managed Medicaid(510)
+Managed Medicaid 1500 Therapy
+UHC Community Medicaid  Plan
+Community Care Medicaid 
+Wisconsin Managed Medicaid RUGS
+WI Managed /HMO Medicaid Standard Per Diem
+Community Care Medicaid HMO
+Inclusa Medicaid
+Hospice Inclusa Managed Medicaid 
+Insurance Outpatient Coins from Medicaid
+MyChoice MCFC 
+Health Care Package Medicaid
+Inclusa ALF Medicaid
+Lakeland Care Medicaid ALF
+Community Care Assisted Living
+) AND 
+
+Payer Desc does NOT contain (""pending"" or ""Pending"") AND
+
+""60"" > $0.00 or... or  ""360+"" <> $0.00 
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice ,
+,2,Determine why claim was not paid,,BOM for the Resident's facility,7,,,,
+,3,"If denied for No Eligibility, then immediately work with County to determine cause","Based on denial code, take appropriate steps.  It not applicable mark this Task as Done.",BOM for the Resident's facility,7,,,,
+,4,"If denied for LOC, then work with MDS and State to correct","Based on denial code, take appropriate steps.  It not applicable mark this Task as Done.",BOM for the Resident's facility,7,,,,
+,5,"If denied for Claim Submission Error, then fix error, re-submit and track to ensure it pays","Based on denial code, take appropriate steps.  It not applicable mark this Task as Done.",BOM for the Resident's facility,7,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Medicaid Pending Aging (version 1),1,MN or WI Request for LTC completed and in PCC,,BOM for the Resident's facility,5,Balance,"
+IF Resident is in the ""AR Aging"" report
+AND  Payer Desc contains (""pending"" OR ""Pending"")
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow non-archived",Pamela Rice,
+,2,Applicable NF communication forms completed for Mgd Medicaid ,,BOM for the Resident's facility,5,,,,
+,3,State specific authorization for facility rep to speak with county on residents behalf completed,,BOM for the Resident's facility,5,,,,
+,4,Medicaid pending tracker is completely filled out with dates for each step of process for each new resident with or without a medicaid number where Medicaid is payer source.,,BOM for the Resident's facility,5,,,,
+,5,BOM updates notes in PCC Collection and Tracker Weekly ,,BOM for the Resident's facility,5,,,,
+,6,Supporting income verifications sent to county,,BOM for the Resident's facility,5,,,,
+,7,BOM completed Rep Payee form to secure liability funds on all pending and long term medicaid residents.,,BOM for the Resident's facility,5,,,,
+,8,After reviewing bank records (saved into PCC) BOM enters estimated liability or without information and min generic amount of $500 is entered into PCC,,BOM for the Resident's facility,5,,,,
+,9,"Communication from county regarding case is saved into PCC which includes emails, 1503's, etc.",,BOM for the Resident's facility,5,,,,
+,10,County emails or mails back proof of Medicaid eligibility,,BOM for the Resident's facility,5,,,,
+,11,County approval received and MDS notified to submit MDS,,BOM for the Resident's facility,5,,,,
+,12,Medicaid Billed,,BOM for the Resident's facility,30,,,,
+,,,,,,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Medicaid Pending Aging (version 2),1,MN or WI Request for LTC completed and in PCC,,BOM for the Resident's facility,5,Balance,"
+IF Resident is in the ""AR Aging"" report
+AND  Payer Desc contains (""pending"" OR ""Pending"")
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow non-archived",Pamela Rice,
+,2,Applicable NF communication forms completed for Mgd Medicaid ,,BOM for the Resident's facility,5,,,,
+,3,State specific authorization for facility rep to speak with county on residents behalf completed,,BOM for the Resident's facility,5,,,,
+,4,Medicaid pending tracker is completely filled out with dates for each step of process for each new resident with or without a medicaid number where Medicaid is payer source.  BOM updates notes in PCC Collection and Tracker Weekly ,,BOM for the Resident's facility,5,,,,
+,5,Supporting income verifications sent to county.  BOM completed Rep Payee form to secure liability funds on all pending and long term medicaid residents.,,BOM for the Resident's facility,5,,,,
+,6,After reviewing bank records (saved into PCC) BOM enters estimated liability or without information and min generic amount of $500 is entered into PCC,,BOM for the Resident's facility,5,,,,
+,7,"Communication from county regarding case is saved into PCC which includes emails, 1503's, etc.",,BOM for the Resident's facility,5,,,,
+,8,County emails or mails back proof of Medicaid eligibility,,BOM for the Resident's facility,5,,,,
+,9,County approval received and MDS notified to submit MDS,,BOM for the Resident's facility,5,,,,
+,10,Medicaid Billed,,BOM for the Resident's facility,30,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Medicaid Pending Census (version 1),1,MN or WI Request for LTC completed and in PCC,,BOM for the Resident's facility,3,Resident,"IF Resident is in the Detailed Census Report 
+AND payer code is ""MP"" or ""HMP""
+THEN trigger this Workflow
+
+(Note for developers add exception handling:
+AND
+the Resident does not already have this Workflow that's non-archived)
+",Pamela Rice,
+,2,Applicable NF communication forms completed for Mgd Medicaid ,,BOM for the Resident's facility,3,,,,
+,3,State specific authorization for facility rep to speak with county on residents behalf completed,,BOM for the Resident's facility,3,,,,
+,4,Medicaid pending tracker is completely filled out with dates for each step of process for each new resident with or without a medicaid number where Medicaid is payer source.,,BOM for the Resident's facility,3,,,,
+,5,BOM updates notes in PCC Collection and Tracker Weekly ,,BOM for the Resident's facility,7,,,,
+,6,Supporting income verifications sent to county,,BOM for the Resident's facility,30,,,,
+,7,BOM completed Rep Payee form to secure liability funds on all pending and long term medicaid residents.,,BOM for the Resident's facility,30,,,,
+,8,After reviewing bank records (saved into PCC) BOM enters estimated liability or without information and min generic amount of $500 is entered into PCC,,BOM for the Resident's facility,30,,,,
+,9,"Communication from county regarding case is saved into PCC which includes emails, 1503's, etc.",,BOM for the Resident's facility,30,,,,
+,10,County emails or mails back proof of Medicaid eligibility,,BOM for the Resident's facility,30,,,,
+,11,County approval received and MDS notified to submit MDS,,BOM for the Resident's facility,30,,,,
+,12,Pending status change to Medicaid,,BOM for the Resident's facility,30,,,,
+,,,,,,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Medicaid Pending Census (version 2),1,MN or WI Request for LTC completed and in PCC,,BOM for the Resident's facility,3,Resident,"IF Resident is in the Detailed Census Report 
+AND payer code is ""MP"" or ""HMP""
+THEN trigger this Workflow
+
+(Note for developers add exception handling:
+AND
+the Resident does not already have this Workflow that's non-archived)
+",Pamela Rice,
+,2,Applicable NF communication forms completed for Mgd Medicaid ,,BOM for the Resident's facility,3,,,,
+,3,State specific authorization for facility rep to speak with county on residents behalf completed,,BOM for the Resident's facility,3,,,,
+,4,Medicaid pending tracker is completely filled out with dates for each step of process for each new resident with or without a medicaid number where Medicaid is payer source.  BOM updates notes in PCC Collection and Tracker Weekly ,,BOM for the Resident's facility,3,,,,
+,5,Supporting income verifications sent to county,,BOM for the Resident's facility,30,,,,
+,6,BOM completed Rep Payee form to secure liability funds on all pending and long term medicaid residents.,,BOM for the Resident's facility,30,,,,
+,7,After reviewing bank records (saved into PCC) BOM enters estimated liability or without information and min generic amount of $500 is entered into PCC,,BOM for the Resident's facility,30,,,,
+,8,"Communication from county regarding case is saved into PCC which includes emails, 1503's, etc.",,BOM for the Resident's facility,30,,,,
+,9,County emails or mails back proof of Medicaid eligibility,,BOM for the Resident's facility,30,,,,
+,10,County approval received and MDS notified to submit MDS,,BOM for the Resident's facility,30,,,,
+,11,Pending status change to Medicaid,,BOM for the Resident's facility,30,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Medicare (A and B) Aging (version 1),1,Confirm claim was accepted by Medicare,,"Biller for the Resident's facility,
+If there's no Biller then the BOM for the facility",7,Balance,"IF Resident is in AR Aging AND
+(
+   (
+         Payer Type = (""Medicare A"" OR ""Medicare B"")
+   ) 
+   OR
+   (
+        Payer Type = ""Outpatient"" AND
+        Payer Desc = ""Outpatient Medicare B""
+    )
+)
+
+AND 
+
+( ""60"" > $0.00 or... or  ""360+"" <> $0.00 )
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice ,
+,2,"Determine if payment was made, OR error'ed out",,"Biller for the Resident's facility,
+If there's no Biller then the BOM for the facility",7,,,,
+,3,"If claim error'ed out, attempt to fix yourself.  If you're unable, re-assign this Task to Medicare Specialist (Christine) to fix the error, and track corrections until the claim is paid.",,"Biller for the Resident's facility,
+If there's no Biller then the BOM for the facility",7,,,,
+,4,Medicare followup,"1. Confirm claim was accepted by Medicare
+2. Determine if payment was made, OR error'ed out",christine@edenseniorhc.com,2,,,,
+,,,,,,,,,
+,,,,,,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Medicare (A and B) Aging (version 2),1,"Confirm claim was accepted by Medicare.  Determine if payment was made, OR error'ed out",,"Biller for the Resident's facility,
+If there's no Biller then the BOM for the facility",7,Balance,"IF Resident is in AR Aging AND
+(
+   (
+         Payer Type = (""Medicare A"" OR ""Medicare B"")
+   ) 
+   OR
+   (
+        Payer Type = ""Outpatient"" AND
+        Payer Desc = ""Outpatient Medicare B""
+    )
+)
+
+AND 
+
+( ""60"" > $0.00 or... or  ""360+"" <> $0.00 )
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice ,
+,2,"If claim error'ed out, attempt to fix yourself.  If you're unable, re-assign this Task to Medicare Specialist (Christine) to fix the error, and track corrections until the claim is paid.",,"Biller for the Resident's facility,
+If there's no Biller then the BOM for the facility",7,,,,
+,3,Medicare followup,"1. Confirm claim was accepted by Medicare
+2. Determine if payment was made, OR error'ed out",christine@edenseniorhc.com,2,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Patient liability (version 1),1,Meet with resident (or resident's guardian),"1. Meet with resident or guardian and complete financial worksheet upon admission. 
+2) Continue to work county to confirm and determine liability due. 
+3) When new admit you must put in a min of $500.",BOM for the Resident's facility,7,Balance,"IF Resident is in AR Aging AND
+
+Payer Type = ""Private"" AND
+
+Payer Desc = ""Patient Liability (310)"" AND 
+
+""30"" > $0.00 or... or  ""360+"" <> $0.00 
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice,
+,2,Determine if resident is their own person,,BOM for the Resident's facility,7,,,,
+,3,Determine if resident has a guardian,,BOM for the Resident's facility,7,,,,
+,4,Sign up for rep payee,"1. If resident is on medicaid or pending and is expected to be there longer than 90 days complete Rep Payee form. 
+2. Have physician sign it so that it is approved. 
+3. Track your Rep Payee requests. 
+4. Confirm they go through and save in PCC. ",BOM for the Resident's facility,7,,,,
+,5,Apply for guardianship as necessary,"1. If resident is not own person or family does not turn over funds first month schedule meeting with Administrator and Social Services. 
+2. Apply for Guardianship as it takes a long time. 
+3. If 60 days passes and no payment begin IVD process. ",BOM for the Resident's facility,7,,,,
+,6,Report to Adult Protection Services as needed,,BOM for the Resident's facility,7,,,,
+,7,Start IVD as necessary,,BOM for the Resident's facility,30,,,,
+,,,,,,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Patient liability (version 2),1,Meet with resident (or resident's guardian),"1. Meet with resident or guardian and complete financial worksheet upon admission. 
+2) Continue to work county to confirm and determine liability due. 
+3) When new admit you must put in a min of $500.",BOM for the Resident's facility,7,Balance,"IF Resident is in AR Aging AND
+
+Payer Type = ""Private"" AND
+
+Payer Desc = ""Patient Liability (310)"" AND 
+
+""30"" > $0.00 or... or  ""360+"" <> $0.00 
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice,
+,2,Determine if resident is their own person,,BOM for the Resident's facility,7,,,,
+,3,"Determine if resident has a guardian, or if one is needed.",,BOM for the Resident's facility,7,,,,
+,4,Sign up for rep payee,"1. If resident is on medicaid or pending and is expected to be there longer than 90 days complete Rep Payee form. 
+2. Have physician sign it so that it is approved. 
+3. Track your Rep Payee requests. 
+4. Confirm they go through and save in PCC. ",BOM for the Resident's facility,7,,,,
+,5,Apply for guardianship as necessary,"1. If resident is not own person or family does not turn over funds first month schedule meeting with Administrator and Social Services. 
+2. Apply for Guardianship as it takes a long time. 
+3. If 60 days passes and no payment begin IVD process. ",BOM for the Resident's facility,7,,,,
+,6,Report to Adult Protection Services as needed,,BOM for the Resident's facility,7,,,,
+,7,Start IVD as necessary,,BOM for the Resident's facility,30,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Payer change (version 1),1,Action Summary ran daily for payer change,,BOM for the Resident's facility,2,Resident,"IF Resident is in the Action Summary report 
+AND has Action Code = ""PC""
+THEN trigger this Workflow
+
+Developer note: 
+- the Action Summary report is imported once per day, with records created the previous day
+- no exception handling needed",Pamela Rice,
+,2,On compliance tracker comments regarding change are noted,,BOM for the Resident's facility,2,,,,
+,3,If Resident is Private Pay now BOM to have collected deposit,"1. Run Action Summary Daily using Default setting in reports. 
+2. For anyone having a payer change add to Compliance Log 
+3. If Private pay note whether or not you collected deposit or work to secure one for months room and board 
+4. if Medicaid run and save Medicaid eligibility verification 
+5. If Managed Care confirm your tracker is updated with auth information as is PCC and new auth is saved in PCC misc. 
+6. Confirm payer tree includes Primary Room and Board payer,therapy source and therapy co source.",BOM for the Resident's facility,2,,,,
+,4,BOM confirms resident has funds for LTC private pay,,BOM for the Resident's facility,2,,,,
+,5,BOM immediately initiates Medicaid application if funds are not secured for private pay,,BOM for the Resident's facility,2,,,,
+,6,If payer is now hospice start process above for hospice,,BOM for the Resident's facility,2,,,,
+,7,If payer is now managed care start above process,,BOM for the Resident's facility,2,,,,
+,,,,,,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Payer change (version 2),1,Action Summary ran daily for payer change,,BOM for the Resident's facility,2,Resident,"IF Resident is in the Action Summary report 
+AND has Action Code = ""PC""
+THEN trigger this Workflow
+
+Developer note: 
+- the Action Summary report is imported once per day, with records created the previous day
+- no exception handling needed",Pamela Rice,
+,2,On compliance tracker comment on new payer type.  And follow task Description (How to) for this Task for all payers.,"1. Run Action Summary Daily using Default setting in reports. 
+2. For anyone having a payer change add to Compliance Log 
+3. If Private pay note whether or not you collected deposit or work to secure one for months room and board 
+4. if Medicaid run and save Medicaid eligibility verification 
+5. If Managed Care confirm your tracker is updated with auth information as is PCC and new auth is saved in PCC misc. 
+6. Confirm payer tree includes Primary Room and Board payer,therapy source and therapy co source.
+",BOM for the Resident's facility,2,,,,
+,3,"If there are no Private  Pay funds available, BOM immediately initiates Medicaid application.",,BOM for the Resident's facility,2,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Private Pay Admission (version 1),1,Secure current month room and board payment if not received prior to admission.,,BOM for the Resident's facility,3,Resident,"IF Resident is in the Detailed Census Report 
+AND Payer Code = ""PP"" or ""HP""
+THEN trigger this Workflow
+
+
+(Note for developers add exception handling:
+AND
+the Resident does not already have this Workflow in a non-archived status)",Pamela Rice,
+,2,If no payment is received within 72 hours of admission reach out to Resident or Guardian.,,BOM for the Resident's facility,3,,,,
+,3,Complete financial worksheet with resident/family,,BOM for the Resident's facility,3,,,,
+,4,Obtain bank records and/or confirm how many months this resident can pay privately.,,BOM for the Resident's facility,3,,,,
+,5,If less than 6 months immediately work to begin the Medicaid pending process.,,BOM for the Resident's facility,3,,,,
+,6,Put all collection notes into PCC as you work to secure private funds.,,BOM for the Resident's facility,3,,,,
+,,,,,,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Private Pay Admission (version 2),1,Secure current month room and board payment if not received prior to admission.  If no payment is received within 72 hours of admission reach out to Resident or Guardian.,,BOM for the Resident's facility,3,Resident,"IF Resident is in the Detailed Census Report 
+AND Payer Code = ""PP"" or ""HP""
+THEN trigger this Workflow
+
+
+(Note for developers add exception handling:
+AND
+the Resident does not already have this Workflow in a non-archived status)",Pamela Rice,
+,2,Complete financial worksheet with resident/family.  Obtain bank records and/or confirm how many months this resident can pay privately.  If less than 6 months immediately work to begin the Medicaid pending process.,,BOM for the Resident's facility,3,,,,
+,3,Put all collection notes into PCC as you work to secure private funds.,,BOM for the Resident's facility,3,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,Status
+Private Pay Aging (version 1),1,"Prioritize In-House Private Pay balances, and then work Discharged Private Pay balances.","1. Open the ARP Workflows page and filter by ""Private Pay Aging"" workflow.  
+2. Work In-House residents first. You can identify an In-House resident by clicking the Resident's name.  If they have no DC date, then they are In-House.
+3. Afterwards, work the Discharged residents.",BOM for the Resident's facility,2,Balance,"IF Resident is in AR Aging AND
+
+Payer Type = ""Private"" AND
+
+Payer Desc NOT = ""Patient Liability (310)"" AND 
+
+( ""30"" > $0.00 or... or  ""360+"" <> $0.00 )
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)
+",Pamela Rice ,"Dev team please update.
+Replace Users' inbox Tasks, with the new Tasks"
+,2,Reach out to Resident or Responsible Party,,BOM for the Resident's facility,2,,,,
+,3,"Find out when and how they plan to pay (i.e. by check, CC)",,BOM for the Resident's facility,2,,,,
+,4,"Notify Facility Administrator and ask Admin to speak with Resident/RP, if no confirmed date for future payment exists.",,BOM for the Resident's facility,3,,,,
+,5,Confirm we have a signed Admission Agreement for RP,,BOM for the Resident's facility,3,,,,
+,6,Immediately turn account over to collections,,BOM for the Resident's facility,3,,,,
+,7,Immediately complete Rep Payee paperwork for Resident's liability payment,,BOM for the Resident's facility,3,,,,
+,8,"Meet with Administrator and Social Services to determine next steps, e.g. apply for guardianship, or begin IVD process.",,BOM for the Resident's facility,5,,,,
+,,,,,,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,Status
+Private Pay Aging Current (version 2),1,"Prioritize In-House Private Pay balances, and then work Discharged Private Pay balances.  Reach out to Resident or Responsible Party","1. Open the ARP Workflows page and filter by ""Private Pay Aging"" workflow.  
+2. Work In-House residents first. You can identify an In-House resident by clicking the Resident's name.  If they have no DC date, then they are In-House.
+3. Afterwards, work the Discharged residents.",BOM for the Resident's facility,2,Balance,"IF Resident is in AR Aging AND
+DC date is blank AND 
+Payer Type = ""Private"" AND
+
+Payer Desc NOT = ""Patient Liability (310)"" AND 
+
+( ""30"" > $1,000.00 OR
+ ""60"" > $1,000.00 OR
+ ""90"" > $1,000.00 OR
+ ""120"" > $1,000.00 OR
+ ""150"" > $1,000.00 OR
+ ""180"" > $1,000.00 OR
+ ""210"" > $1,000.00)
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice ,"Dev team please update.
+Replace Users' inbox Tasks, with the new Tasks"
+,2,"Find out when and how they plan to pay (i.e. by check, CC)",,BOM for the Resident's facility,2,,,,
+,3,Confirm we have a signed Admission Agreement for RP,,BOM for the Resident's facility,3,,,,
+,4,Immediately turn account over to collections,,BOM for the Resident's facility,3,,,,
+,5,Immediately complete Rep Payee paperwork for Resident's liability payment,,BOM for the Resident's facility,3,,,,
+,6,"Notify Facility Administrator and Social Services of payment concern.  Determine next steps, e.g. apply for guardianship, or begin IVD process.",,BOM for the Resident's facility,5,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Private Pay Refund,1,Run complete PCC transaction report for this Resident,,BOM for the Resident's facility,5,Balance,"IF Resident is in AR Aging AND
+
+Payer Type = ""Private"" AND
+
+(
+""60"" < $0.00 or 
+""90"" < $0.00 or 
+""120"" < $0.00 or 
+""150 < $0 or 
+180 < $0 or 
+210 < $0 or 
+240 < $0 or 
+270 < $0 or 
+300 < $0 or  
+""360+"" < $0.00 
+)
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice,
+,2,Determine if all other balances for this resident are paid,,BOM for the Resident's facility,5,Balance,,,
+,3,"If all other balances are paid, then verify that no refund was previously issued.",,BOM for the Resident's facility,5,Balance,,,
+,4,Follow resident refund policy steps,The Policy is located in the Eden Sharepoint Business Office folder,BOM for the Resident's facility,5,Balance,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Therapy Aging (version 1),1,Review BOM's therapy verification ,Review Therapy verification form,BOM for the Resident's facility,5,Balance,"IF Resident is in AR Aging AND
+
+Payer Desc contains 
+(""Therapy"", 
+""therapy"", 
+""Managed Care Part B (550)"", 
+""MSHO Part B Therapy"", 
+""Managed Care Part B 1500 Required""
+)  
+
+AND 
+
+( ""60"" > $0.00 or... or  ""360+"" <> $0.00 )
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice,
+,2,Review eligibility ran  for therapy DOS,Confirm new eligibility was run and if not run it to confirm payer source. Check payer tree set up.,BOM for the Resident's facility,5,,,,
+,3,Work with therapist to submit authorization request,,BOM for the Resident's facility,5,,,,
+,4,Obtain a copy of the actual authorization and upload to PCC,Review what therapy was approved ,BOM for the Resident's facility,5,,,,
+,5,"Enter Auth info on both Auth tracker and PCC separating auths as needed for Pt/Ot/SP, include number of units authorized and dates",Review how auths are entered in PCC,BOM for the Resident's facility,5,,,,
+,6,Include Auth begin and end date,,BOM for the Resident's facility,5,,,,
+,7,Bill claim,Review how you billed the claim and that auths were on claim.,"IF ( Payer Type = ""Medicaid"" THEN
+
+    IF ( Payer Desc is NOT in 
+            (
+                MSHO Non Skilled
+                Managed Care Co-ins due from Medicaid (510)
+                Lakeland Care Medicaid
+                Managed Medicaid Therapy (330)
+                Care Wisconsin Medicaid
+                Coinsurance due from Managed Medicaid(510)
+                Managed Medicaid 1500 Therapy
+                UHC Community Medicaid  Plan
+                Community Care Medicaid 
+                Wisconsin Managed Medicaid RUGS
+                WI Managed /HMO Medicaid Standard Per Diem
+                Community Care Medicaid HMO
+                Inclusa Medicaid
+                Hospice Inclusa Managed Medicaid 
+                Insurance Outpatient Coins from Medicaid
+                MyChoice MCFC 
+                Health Care Package Medicaid
+                Inclusa ALF Medicaid
+                Lakeland Care Medicaid ALF
+                Community Care Assisted Living
+            ) 
+        )
+    THEN assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility   // it's true Medicaid
+    ELSE                                                                                                // it's not true Medicaid, rather it's Managed Medicaid
+        (  
+            IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to 
+            IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+            IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+            IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+            IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+            ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+        )
+    )
+
+IF Payer type = ""Managed Care"" THEN
+  (  IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+     IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+     IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+     IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+     IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+     ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+  )
+
+IF Payer type = ""Private"" THEN assign to the BOM for the Resident's Facility
+
+IF ( 
+    Payer type in (""Medicare A"", Medicare B"") 
+         OR  
+    ( Payer Type = ""Outpatient"" AND Payer Desc = ""Outpatient Medicare B"" )  
+    ) 
+THEN assign to christine@edenseniorhc.com
+
+IF ( Payer Type = ""Outpatient"" AND Payer Desc is NOT ""Outpatient Medicare B"" )  
+THEN assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+
+",7,,,,
+,8,Confirm claim received by Payer in Ability,Confirm you billed either a 1500 or UB04 as needed per payer. Most Managed Medicaid claims go on a 1500.,,7,,,,
+,9,"If not paid within 45 days, call to follow up",,,7,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Therapy Aging (version 2),1,Review BOM's therapy verification and the eligibility ran for the therapy DOS,Review Therapy verification form,BOM for the Resident's facility,5,Balance,"IF Resident is in AR Aging AND
+
+Payer Desc contains 
+(""Therapy"", 
+""therapy"", 
+""Managed Care Part B (550)"", 
+""MSHO Part B Therapy"", 
+""Managed Care Part B 1500 Required""
+)  
+
+AND 
+
+( ""60"" > $0.00 or... or  ""360+"" <> $0.00 )
+
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice,
+,2,Obtain an authorization was obtained and entered into PCC for those DOS,,BOM for the Resident's facility,5,,,,
+,3,"Review Auth info entered into PCC for the number of units for Pt/Ot/SP, include number of units authorized and dates",Review how auths are entered in PCC,BOM for the Resident's facility,5,,,,
+,4,"Confirm claim received by Payer in Ability and if over 45 days call insurance to follow up, note in collection action taken.",Confirm you billed either a 1500 or UB04 as needed per payer. Most Managed Medicaid claims go on a 1500.,,7,,,,
+,5,"If therapy claim paid, review EOB and determine action for balance.  Do not leave balance on the books.",,,7,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Writeoff Consideration (ver 1),1,Consider for writeoff,,pamela@edenseniorhc.com,30,Balance,"IF Resident is in the AR Aging
+AND ""Bucket #13""  > $0.00
+AND 
+(""Current"" <= $0.00 AND
+""30"" <= $0.00 AND
+""60"" <= $0.00 AND
+...
+""Bucket12"" <= $0.00)
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Writeoff Consideration (ver 2),1,Gather all EOBs and /or resident statements for the dates of service you are reviewing.,,"IF Facility is in (EDINA, PARKVIEW, OMRO) THEN assign to jhoanna@edenseniorhc.com
+IF Facility is in (OSHKOSH, WI RAPIDS) THEN assign to natalie@edenseniorhc.com
+IF Facility is in (LAKESIDE, APPLETON) THEN assign to rose@edenseniorhc.com
+IF Facility is in (FONDDULAC) THEN assign to cynthia@edenseniorhc.com
+IF Facility is in (Talahi, Maple Manor) THEN assign to erica@edenseniorhc.com
+ELSE assign to the Biller for Resident's Facility, or else to the BOM for the Resident's Facility
+",30,Balance,"IF Resident is in the AR Aging
+AND ""Bucket #13""  > $0.00
+AND 
+(""Current"" <= $0.00 AND
+""30"" <= $0.00 AND
+""60"" <= $0.00 AND
+...
+""Bucket12"" <= $0.00)
+THEN trigger this Workflow
+
+Note for developers add exception handling:
+AND
+the Balance does not already have this workflow active ( i.e. non-archived)",Pamela Rice,
+,2,Review all collection notes related to the balance being considered,,,30,,,,
+,3,"If there is a clear denial for timely or an attorney note, etc prepare an adjustment batch in PCC.",,,30,,,,
+,4,Create a pdf labeled by resident and dos and put into month end adjustment folder,,,30,,,,
+,5,Sent email to Christine Solis and Pamela Rice alerting to open adjustment batch.,,,30,,,,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Waiting for Payment (ver 1),,"[ This Workflow has no Tasks.    This is because we are merely waiting for payment, and there's no actions to be done.  This Workflows serves to assign a ""status"" to a balance.]",,,,Balance,"IF (
+    Resident is in AR Aging AND
+    Payer Type = ""Private"" AND
+    ""Current"" > $0 AND 
+    ""30"" <= $0 AND 
+    ""60"" <= $0 AND 
+    ""90"" <= $0 AND 
+    ""120"" <= $0 AND 
+    ""150 <= $0 AND 
+    ""180"" <= $0 AND 
+    ""210"" <= $0 AND 
+    ""240"" <= $0 AND 
+    ""270"" <= $0 AND 
+    ""300"" <= $0 AND  
+    ""360+"" <= $0        
+    )
+THEN trigger this Workflow",Pamela Rice,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+Waiting for Payment (ver 2),,"[ This Workflow has no Tasks.    This is because we are merely waiting for payment, and there's no actions to be done.  This Workflows serves to assign a ""status"" to a balance.]",,,,Balance,"IF (
+    Resident is in AR Aging AND
+    Payer Type NOT ""Private"" AND    // i.e. Medicaid, Medicare, Managed Care etc.    
+    ( ""Current"" > $0 OR ""30"" > $0 ) AND
+    ""60"" <= $0 AND 
+    ""90"" <= $0 AND 
+    ""120"" <= $0 AND 
+    ""150 <= $0 AND 
+    ""180"" <= $0 AND 
+    ""210"" <= $0 AND 
+    ""240"" <= $0 AND 
+    ""270"" <= $0 AND 
+    ""300"" <= $0 AND  
+    ""360+"" <= $0
+    )
+THEN trigger this Workflow",Pamela Rice,
+,,,,,,,,,
+Workflow name ,,Tasks (what must be done?) ,Task description (how to do it?) (optional),"Task Owner 
+(who must do it?) ", Task Due date (num. of days from when this Workflow is triggered) ,Attached to... ,Workflow Trigger ,Creator ,
+-- Needs Workflow --,,"[ This Workflow has no Tasks.    This is because the system does not know which Workflow to assign.  To manaully assign a workflow to a balance in this status,, go to the AR Aging page..]",,,,Balance,"IF a Balance in the AR Aging does not match any Automatic Trigger rule (i.e. it does not have a Workflow associated with it), 
+THEN trigger this workflow.",Pamela Rice,
